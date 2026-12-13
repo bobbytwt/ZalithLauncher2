@@ -176,7 +176,8 @@ abstract class Launcher(
         ).toMutableList()
         progressFinalUserArgs(args)
 
-        args.addAll(jvmArgs)args.removeAll { it.startsWith("-javaagent:") && ("cacio-agent" in it || "MioLibPatcher" in it) }
+        args.addAll(jvmArgs)
+        args.removeAll { it.startsWith("-javaagent:") && ("cacio-agent" in it || "MioLibPatcher" in it) }
         args.add(0, "$runtimeHome/bin/java")
 
         LoggerBridge.appendTitle("JVM Args")
