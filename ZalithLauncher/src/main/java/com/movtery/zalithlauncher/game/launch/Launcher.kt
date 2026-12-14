@@ -449,7 +449,7 @@ abstract class Launcher(
         val children = path.listFiles() ?: return emptyList()
         return children.flatMap { file ->
             when {
-                file.isFile && file.name.endsWith(".so") -> listOf(file)
+                file.isFile && file.name.endsWith(".so") && file.name !in listOf("libinstrument.so", "libjdwp.so", "libmanagement_agent.so") -> listOf(file)
                 file.isDirectory -> locateLibs(file)
                 else -> emptyList()
             }
